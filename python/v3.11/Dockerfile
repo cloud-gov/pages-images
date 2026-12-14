@@ -124,18 +124,18 @@ RUN set -eux; \
 	export PYTHONDONTWRITEBYTECODE=1; \
 	python3 --version; \
 	\
-	pip3 install \
+	pip3 install --upgrade pip \
 	--disable-pip-version-check \
 	--no-cache-dir \
 	--no-compile \
-	'setuptools==79.0.1' \
-	'wheel==0.46.3' \
+	'setuptools==84.2.1' \
+	'wheel==0.48.0' \
 	; \
 	pip3 --version
 
 # make some useful symlinks that are expected to exist ("/usr/local/bin/python" and friends)
 RUN set -eux; \
-	for src in idle3 pip3 pydoc3 python3 python3-config; do \
+	for src in idle3 pydoc3 python3 python3-config; do \
 	dst="$(echo "$src" | tr -d 3)"; \
 	[ -s "/usr/local/bin/$src" ]; \
 	[ ! -e "/usr/local/bin/$dst" ]; \
